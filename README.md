@@ -19,8 +19,8 @@ JavaFX. Untuk menjalankannya di Windows, ikuti langkah berikut:
    mvn clean javafx:run
    ```
 
-   Atau diabgian kiri bawah dibawahnya Java Prijects
-   buka maven > pilih plugins > pilih javafx > pilih run
+   Atau di bagian kiri bawah, di bawah Java Projects:
+   buka Maven > pilih plugins > pilih javafx > pilih run
 
 4. Jika ini pertama kali dijalankan, Maven akan mengunduh dependensi yang
    dibutuhkan terlebih dahulu. Proses ini bisa memakan waktu beberapa menit.
@@ -30,8 +30,11 @@ JavaFX. Untuk menjalankannya di Windows, ikuti langkah berikut:
 
 Catatan:
 
-- Data awal seperti pengguna, produk, transaksi, dan master data akan dibuat
-  otomatis di folder `data/` saat aplikasi pertama kali dijalankan.
+- Akun pengguna (`data/users.json`) dibuat otomatis saat aplikasi pertama
+  kali dijalankan jika filenya belum ada. Data produk, transaksi, dan
+  barang rusak **sudah disertakan sebagai data contoh (dummy)** langsung
+  di dalam folder `data/` (rentang Januari - Juli 2026), jadi begitu
+  aplikasi dijalankan, datanya langsung terisi tanpa perlu input manual.
 - Jika muncul error terkait versi Java, pastikan `JAVA_HOME` mengarah ke JDK
   yang kompatibel.
 
@@ -51,7 +54,7 @@ Catatan:
 
 | Role  | Username | Password   |
 | ----- | -------- | ---------- |
-| Staff | `staf`  | `staf123` |
+| Staff | `staf`   | `staf123`  |
 | Owner | `owner`  | `owner123` |
 
 Akun beserta datanya otomatis dibuat pada `data/users.json` saat aplikasi
@@ -63,19 +66,21 @@ pertama kali dijalankan (lihat `UserService`).
 | --------------------------------------------- | -------------------------------------------------------------------------------------------------- |
 | Katalog produk **wajib ArrayList**            | `ProductService` -> `ArrayList<Product>`                                                           |
 | Antrian log transaksi **wajib Queue (FIFO)**  | `TransactionService` -> `Queue<Transaction>` (`LinkedList`, `offer()`/iterasi)                     |
-| Penyimpanan berkas (bukan DB relasional luar) | JSON polos di folder `data/` (`JsonUtil`/pembaca JSON), dimuat ke memori saat start                |
+| Penyimpanan berkas (bukan DB relasional luar) | JSON polos di folder `data/`, dibaca/ditulis lewat `JsonDataUtil`, dimuat ke memori saat start      |
+| Lokasi berkas data lintas-platform            | `DataPaths` menentukan folder `data/` secara relatif terhadap root project, tidak hardcode path     |
 | Try-Catch pencegah crash                      | `ProductsController`/`TransactionsController`/`DefectController` menangani `NumberFormatException` |
 
 Berkas JSON yang dipakai: `products.json`, `transactions.json`, `users.json`,
-`defects.json`, `categories.json`, `manufacturers.json`. Semuanya dibuat
-otomatis dengan data contoh pada run pertama.
+`defects.json`, `categories.json`, `manufacturers.json`. Kecuali `users.json`
+(dibuat otomatis saat run pertama jika belum ada), semua berkas lain sudah
+disertakan sebagai data contoh di dalam repo ini.
 
 ## Struktur proyek
 
 ```
 sibuk/
 ├── pom.xml
-├── data/                     # JSON runtime (auto-generate)
+├── data/                     # JSON runtime (users.json auto-generate, sisanya data contoh)
 ├── reports/                  # Hasil export PDF laporan bulanan
 └── src/main/
     ├── java/
@@ -85,8 +90,8 @@ sibuk/
     │       ├── model/                # Product, Transaction, DefectLog, User, Role
     │       ├── service/               # ProductService, TransactionService, DefectService,
     │       │                          # UserService, MasterDataService, ReportService (singleton)
-    │       ├── util/                  # CsvUtil, PdfReportWriter, Formatters, Session,
-    │       │                          # ConfirmDialog
+    │       ├── util/                  # JsonDataUtil, DataPaths, PdfReportWriter, Formatters,
+    │       │                          # Session, ConfirmDialog
     │       └── controller/            # 1 controller JavaFX per halaman FXML
     └── resources/com/inventory/
         ├── styles.css
@@ -107,11 +112,11 @@ amber), ikon sidebar, kartu dashboard, dan logo Hazel Frozen Food.
 | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
 | UC01 Otentikasi Login                       | `login.fxml`                                                                                                   | R01.2: role Staff/Owner dibedakan, diarahkan ke dashboard yang sama namun dengan menu berbeda |
 | UC02 Input Stok Barang                      | `products.fxml`                                                                                                | Form input barang + tanggal kadaluarsa                                                        |
-| UC03 Validasi Try-Catch                     | `products.fxml`, `transactions.fxml`, `defects.fxml`                                                           | Pop-up "Input jumlah/harga harus berupa angka!" persis sesuai SRS                             |
+| UC03 Validasi Try-Catch                     | `products.fxml`, `transactions.fxml`, `defects.fxml`                                                           | Pop-up peringatan saat input jumlah/harga bukan angka                                          |
 | UC04 Cek Status Expired & Rusak             | `home.fxml` (tabel), `products.fxml` (kolom status)                                                            |                                                                                               |
-| UC05 Iterasi Notifikasi Expired             | `home.fxml`                                                                                                    | Iterasi ArrayList, ambang <= 30 hari, highlight baris merah/oranye otomatis                   |
-| UC06 Pencatatan Barang Rusak                | `defects.fxml`                                                                                                 | Log kerugian terpisah dari transaksi penjualan                                                |
-| UC07 Visualisasi Grafik                     | `home.fxml` (grafik stok, shared), `report.fxml` (grafik keuangan, **Owner-only**)                             |                                                                                               |
+| UC05 Iterasi Notifikasi Expired             | `home.fxml`                                                                                                    | Iterasi ArrayList, ambang <= 30 hari, highlight baris merah/kuning otomatis                   |
+| UC06 Pencatatan Barang Rusak                | `defects.fxml`                                                                                                 | Log kerugian terpisah dari transaksi penjualan; pilih barang lewat pencarian nama/UPC          |
+| UC07 Visualisasi Grafik                     | `home.fxml` (grafik stok & top 5 stok, shared), `report.fxml` (grafik keuangan, **Owner-only**)                |                                                                                               |
 | UC08 Otomatisasi Laporan Finansial Bulanan  | `report.fxml`                                                                                                  | Rekapitulasi laba kotor/bersih otomatis + export PDF                                          |
 | SR02 (akses laporan finansial khusus Owner) | `MainController` menyembunyikan menu "Laporan Keuangan" untuk Staff; `ReportController` juga memvalidasi ulang |                                                                                               |
 
@@ -120,6 +125,9 @@ amber), ikon sidebar, kartu dashboard, dan logo Hazel Frozen Food.
 - **Kategori & Pemasok** dikelola sebagai data master independen
   (`MasterDataService`) sehingga bisa didaftarkan lebih dulu sebelum
   dipakai di form Produk.
+- **Pencarian produk saat transaksi/barang rusak**: pemilihan produk tidak
+  lagi memakai dropdown, melainkan kolom pencarian yang menampilkan saran
+  otomatis berdasarkan nama produk ATAU kode UPC yang diketik.
 - **Laporan PDF** dihasilkan tanpa pustaka eksternal
   (`com.inventory.util.PdfReportWriter`), memakai struktur objek PDF
   minimal dengan tabel referensi silang (xref) yang dihitung presisi per
