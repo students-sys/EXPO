@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: transparent;"
+    xmlns="http://javafx.com/javafx/17"
+    xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.inventory.controller.HomeController">
+    <content>
+        <VBox spacing="20" style="-fx-background-color: transparent;">
+            <padding>
+                <Insets top="26" left="30" right="30" bottom="26" />
+            </padding>
+            <children>
+                <VBox spacing="2">
+                    <children>
+                        <Label fx:id="welcomeLabel" styleClass="dashboard-title" text="Selamat datang" />
+                        <Label fx:id="roleSubtitle" styleClass="subtitle" text="Beranda" />
+                    </children>
+                </VBox>
+
+                <HBox spacing="16">
+                    <children>
+                        <VBox styleClass="metric-card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                            <children>
+                                <Label styleClass="metric-label" text="Total Nilai Stok" />
+                                <Label fx:id="lblTotalStock" styleClass="metric-value" text="Rp 0" />
+                            </children>
+                        </VBox>
+                        <VBox styleClass="metric-card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                            <children>
+                                <Label styleClass="metric-label" text="Pendapatan Hari Ini" />
+                                <Label fx:id="lblRevenueToday" styleClass="metric-value" text="Rp 0" />
+                            </children>
+                        </VBox>
+                        <VBox styleClass="metric-card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                            <children>
+                                <Label styleClass="metric-label" text="Segera / Sudah Kadaluarsa" />
+                                <Label fx:id="lblNearExpiryCount" styleClass="metric-value-bad" text="0" />
+                            </children>
+                        </VBox>
+                        <VBox styleClass="metric-card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                            <children>
+                                <Label styleClass="metric-label" text="Barang Rusak Bulan Ini" />
+                                <Label fx:id="lblDefectCount" styleClass="metric-value-bad" text="0" />
+                            </children>
+                        </VBox>
+                    </children>
+                </HBox>
+
+                <VBox styleClass="dashboard-card" spacing="10">
+                    <children>
+                        <Label styleClass="panel-title" text="Peringatan Kadaluarsa" />
+                        <HBox spacing="16" alignment="CENTER_LEFT" styleClass="expiry-legend">
+                            <children>
+                                <HBox spacing="6" alignment="CENTER_LEFT">
+                                    <children>
+                                        <Region styleClass="legend-swatch-expired" minWidth="14" minHeight="14" maxWidth="14" maxHeight="14" />
+                                        <Label text="Merah = Kadaluarsa" styleClass="legend-text" />
+                                    </children>
+                                </HBox>
+                                <HBox spacing="6" alignment="CENTER_LEFT">
+                                    <children>
+                                        <Region styleClass="legend-swatch-near" minWidth="14" minHeight="14" maxWidth="14" maxHeight="14" />
+                                        <Label text="Kuning = Segera Kadaluarsa" styleClass="legend-text" />
+                                    </children>
+                                </HBox>
+                                <HBox spacing="6" alignment="CENTER_LEFT">
+                                    <children>
+                                        <Region styleClass="legend-swatch-safe" minWidth="14" minHeight="14" maxWidth="14" maxHeight="14" />
+                                        <Label text="Putih = Aman" styleClass="legend-text" />
+                                    </children>
+                                </HBox>
+                            </children>
+                        </HBox>
+                        <TableView fx:id="expiryTable" prefHeight="240">
+                            <columns>
+                                <TableColumn fx:id="colExpName" text="Nama Produk" prefWidth="200" />
+                                <TableColumn fx:id="colExpCategory" text="Kategori" prefWidth="140" />
+                                <TableColumn fx:id="colExpStock" text="Stok" prefWidth="90" />
+                                <TableColumn fx:id="colExpDate" text="Kadaluarsa" prefWidth="120" />
+                                <TableColumn fx:id="colExpDays" text="Status" prefWidth="150" />
+                            </columns>
+                        </TableView>
+                    </children>
+                </VBox>
+
+                <VBox styleClass="chart-panel" spacing="10">
+                    <children>
+                        <Label styleClass="panel-title" text="Grafik Stok Barang" />
+                        <ScrollPane fx:id="stockChartScroll" fitToHeight="true" hbarPolicy="AS_NEEDED" vbarPolicy="NEVER" prefHeight="440" style="-fx-background-color: transparent; -fx-background: transparent;">
+                            <content>
+                                <BarChart fx:id="stockChart" legendVisible="false" animated="false" prefHeight="420">
+                                    <xAxis>
+                                        <CategoryAxis label="Produk" side="BOTTOM" />
+                                    </xAxis>
+                                    <yAxis>
+                                        <NumberAxis label="Jumlah Stok" side="LEFT" />
+                                    </yAxis>
+                                </BarChart>
+                            </content>
+                        </ScrollPane>
+                    </children>
+                </VBox>
+
+                <VBox styleClass="chart-panel" spacing="10">
+                    <children>
+                        <Label styleClass="panel-title" text="Top 5 Stok Terbanyak" />
+                        <PieChart fx:id="topStockPieChart" legendVisible="false" labelsVisible="true" animated="false" prefHeight="320" />
+                    </children>
+                </VBox>
+
+
+                <VBox fx:id="staffQuickActions" styleClass="dashboard-card" spacing="10">
+                    <children>
+                        <Label styleClass="panel-title" text="Aksi Cepat" />
+                        <HBox spacing="12">
+                            <children>
+                                <Button text="Input Barang Masuk" styleClass="action-button" onAction="#goToProducts" />
+                                <Button text="Catat Barang Rusak" styleClass="action-button" onAction="#goToDefects" />
+                                <Button text="Transaksi Penjualan" styleClass="action-button" onAction="#goToTransactions" />
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+
+                <VBox fx:id="ownerQuickActions" styleClass="dashboard-card" spacing="10">
+                    <children>
+                        <Label styleClass="panel-title" text="Aksi Cepat Owner" />
+                        <HBox spacing="12">
+                            <children>
+                                <Button text="Lihat Laporan Keuangan Bulanan" styleClass="action-button" onAction="#goToReport" />
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+            </children>
+        </VBox>
+    </content>
+</ScrollPane>

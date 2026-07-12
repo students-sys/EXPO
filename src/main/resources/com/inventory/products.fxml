@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane style="-fx-background-color: transparent;"
+            xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.inventory.controller.ProductsController">
+    <top>
+        <VBox spacing="2">
+            <padding>
+                <Insets top="26" left="30" right="30" bottom="10" />
+            </padding>
+            <children>
+                <Label styleClass="dashboard-title" text="Manajemen Produk" />
+                <Label styleClass="subtitle" text="Input barang masuk, kelola stok, dan validasi data" />
+            </children>
+        </VBox>
+    </top>
+    <center>
+        <HBox spacing="16">
+            <padding>
+                <Insets top="4" left="30" right="30" bottom="26" />
+            </padding>
+            <children>
+                <VBox spacing="10" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                    <children>
+                        <HBox spacing="8" alignment="CENTER_LEFT">
+                            <children>
+                                <TextField fx:id="searchField" promptText="Cari nama / kategori / pemasok..." styleClass="input-field" HBox.hgrow="ALWAYS" maxWidth="Infinity" />
+                            </children>
+                        </HBox>
+                        <TableView fx:id="productsTable" VBox.vgrow="ALWAYS" prefHeight="480">
+                            <columns>
+                                <TableColumn fx:id="colId" text="ID" prefWidth="40" />
+                                <TableColumn fx:id="colName" text="Nama Produk" prefWidth="160" />
+                                <TableColumn fx:id="colCategory" text="Kategori" prefWidth="90" />
+                                <TableColumn fx:id="colManufacturer" text="Pemasok" prefWidth="100" />
+                                <TableColumn fx:id="colPrice" text="Harga" prefWidth="90" />
+                                <TableColumn fx:id="colStock" text="Stok" prefWidth="60" />
+                                <TableColumn fx:id="colExpiry" text="Kadaluarsa" prefWidth="90" />
+                                <TableColumn fx:id="colStatus" text="Status" prefWidth="90" />
+                            </columns>
+                        </TableView>
+                    </children>
+                </VBox>
+
+                <VBox styleClass="panel" spacing="10" prefWidth="300" minWidth="280">
+                    <padding>
+                        <Insets top="18" left="18" right="18" bottom="18" />
+                    </padding>
+                    <children>
+                        <Label styleClass="panel-title" text="Form Produk" />
+
+                        <Label text="Nama Produk" styleClass="subtitle" />
+                        <TextField fx:id="nameField" styleClass="input-field" />
+
+                        <Label text="Kode / UPC" styleClass="subtitle" />
+                        <TextField fx:id="upcField" styleClass="input-field" />
+
+                        <Label text="Harga Jual (Rp)" styleClass="subtitle" />
+                        <TextField fx:id="priceField" styleClass="input-field" />
+
+                        <Label text="Jumlah Stok" styleClass="subtitle" />
+                        <TextField fx:id="stockField" styleClass="input-field" />
+
+                        <Label text="Kategori" styleClass="subtitle" />
+                        <ComboBox fx:id="categoryCombo" maxWidth="Infinity" styleClass="combo-field" promptText="Pilih kategori" />
+
+                        <Label text="Pemasok" styleClass="subtitle" />
+                        <ComboBox fx:id="manufacturerCombo" maxWidth="Infinity" styleClass="combo-field" promptText="Pilih pemasok" />
+
+                        <Label text="Tanggal Kadaluarsa" styleClass="subtitle" />
+                        <DatePicker fx:id="expiryPicker" maxWidth="Infinity" styleClass="date-field" />
+
+                        <Label fx:id="formMessage" styleClass="error-label" wrapText="true" />
+
+                        <HBox spacing="8">
+                            <children>
+                                <Button text="Simpan Baru" styleClass="action-button" onAction="#handleAdd" HBox.hgrow="ALWAYS" maxWidth="Infinity" />
+                                <Button text="Ubah" styleClass="secondary-button" onAction="#handleUpdate" HBox.hgrow="ALWAYS" maxWidth="Infinity" />
+                            </children>
+                        </HBox>
+                        <HBox spacing="8">
+                            <children>
+                                <Button text="Hapus" styleClass="danger-button" onAction="#handleDelete" HBox.hgrow="ALWAYS" maxWidth="Infinity" />
+                                <Button text="Bersihkan" styleClass="secondary-button" onAction="#handleClear" HBox.hgrow="ALWAYS" maxWidth="Infinity" />
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+            </children>
+        </HBox>
+    </center>
+</BorderPane>

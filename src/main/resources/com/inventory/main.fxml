@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            styleClass="root-pane" stylesheets="@styles.css"
+            fx:controller="com.inventory.controller.MainController"
+            prefWidth="1300" prefHeight="820">
+    <left>
+        <VBox spacing="4" styleClass="sidebar" prefWidth="232" minWidth="232">
+            <padding>
+                <Insets top="22" left="14" right="14" bottom="14" />
+            </padding>
+            <children>
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <children>
+                        <ImageView fitHeight="46.0" fitWidth="46.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@img/hazel_logo.png" />
+                            </image>
+                        </ImageView>
+                        <VBox>
+                            <children>
+                                <Label text="SIBUK" style="-fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: #9b4c0d;" />
+                                <Label text="Hazel Frozen Food" styleClass="subtitle" />
+                            </children>
+                        </VBox>
+                    </children>
+                </HBox>
+
+                <Region prefHeight="22" />
+
+                <Button fx:id="btnHome" text="Beranda" maxWidth="Infinity" prefHeight="42" styleClass="nav-button" onAction="#showHome">
+                    <graphic>
+                        <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                            <image><Image url="@img/home.png" /></image>
+                        </ImageView>
+                    </graphic>
+                </Button>
+                <Button fx:id="btnProducts" text="Produk" maxWidth="Infinity" prefHeight="42" styleClass="nav-button" onAction="#showProducts">
+                    <graphic>
+                        <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                            <image><Image url="@img/products.png" /></image>
+                        </ImageView>
+                    </graphic>
+                </Button>
+                <Button fx:id="btnCategories" text="Kategori" maxWidth="Infinity" prefHeight="42" styleClass="nav-button" onAction="#showCategories">
+                    <graphic>
+                        <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                            <image><Image url="@img/categories.png" /></image>
+                        </ImageView>
+                    </graphic>
+                </Button>
+                <Button fx:id="btnManufacturers" text="Pemasok" maxWidth="Infinity" prefHeight="42" styleClass="nav-button" onAction="#showManufacturers">
+                    <graphic>
+                        <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                            <image><Image url="@img/manufacturer.png" /></image>
+                        </ImageView>
+                    </graphic>
+                </Button>
+                <Button fx:id="btnTransactions" text="Transaksi" maxWidth="Infinity" prefHeight="42" styleClass="nav-button" onAction="#showTransactions">
+                    <graphic>
+                        <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                            <image><Image url="@img/transactions.png" /></image>
+                        </ImageView>
+                    </graphic>
+                </Button>
+                <Button fx:id="btnDefects" text="Barang Rusak" maxWidth="Infinity" prefHeight="42" styleClass="nav-button" onAction="#showDefects">
+                    <graphic>
+                        <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                            <image><Image url="@img/defect.png" /></image>
+                        </ImageView>
+                    </graphic>
+                </Button>
+                <Button fx:id="btnReport" text="Laporan Keuangan" maxWidth="Infinity" prefHeight="42" styleClass="nav-button" onAction="#showReport">
+                    <graphic>
+                        <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                            <image><Image url="@img/report.png" /></image>
+                        </ImageView>
+                    </graphic>
+                </Button>
+
+                <Region VBox.vgrow="ALWAYS" />
+
+                <Label fx:id="userLabel" styleClass="user-badge" maxWidth="Infinity" text="User: ..." />
+                <Button fx:id="btnSignOut" text="Keluar" maxWidth="Infinity" prefHeight="40" styleClass="secondary-button" onAction="#signOut">
+                    <graphic>
+                        <ImageView fitHeight="18.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true">
+                            <image><Image url="@img/signOut.png" /></image>
+                        </ImageView>
+                    </graphic>
+                    <VBox.margin>
+                        <Insets top="8" />
+                    </VBox.margin>
+                </Button>
+            </children>
+        </VBox>
+    </left>
+
+    <center>
+        <StackPane fx:id="contentArea" styleClass="content-pane">
+            <padding>
+                <Insets top="0" left="0" right="0" bottom="0" />
+            </padding>
+        </StackPane>
+    </center>
+</BorderPane>

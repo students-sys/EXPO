@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!--
+  Layar Login versi desktop: dua panel berdampingan (branding di kiri, form di
+  kanan), bukan kartu kecil di tengah layar seperti tampilan aplikasi mobile.
+  Ukuran window (lihat App.java) juga dibuat lebar (1000x620) supaya sesuai
+  proporsi aplikasi desktop, konsisten dengan ukuran layar utama (main.fxml).
+-->
+<HBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      stylesheets="@styles.css"
+      fx:controller="com.inventory.controller.LoginController">
+    <children>
+        <!-- Panel kiri: branding / identitas aplikasi -->
+        <VBox alignment="CENTER" spacing="18" styleClass="login-brand-pane" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+            <children>
+                <ImageView fitHeight="120.0" fitWidth="120.0" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="@img/hazel_logo.png" />
+                    </image>
+                </ImageView>
+                <Label styleClass="login-brand-title" text="SIBUK" />
+                <Label styleClass="login-brand-subtitle" text="Sistem Pembukuan" />
+                <Region prefHeight="6" />
+                <Label styleClass="login-brand-tagline" text="Kelola stok, transaksi penjualan, barang rusak, dan laporan keuangan Hazel Frozen Food dalam satu aplikasi desktop."
+                       wrapText="true" textAlignment="CENTER" maxWidth="320.0" />
+            </children>
+            <padding>
+                <Insets top="40.0" bottom="40.0" left="40.0" right="40.0" />
+            </padding>
+        </VBox>
+
+        <!-- Panel kanan: form login -->
+        <VBox alignment="CENTER" styleClass="login-form-pane" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+            <children>
+                <VBox maxWidth="340.0" spacing="14.0">
+                    <children>
+                        <Label styleClass="login-title" text="Masuk ke Akun" />
+                        <Label styleClass="login-subtitle" text="Hazel Frozen Food - Sistem Pembukuan" />
+
+                        <VBox spacing="4.0">
+                            <children>
+                                <Label styleClass="panel-title" text="Username" />
+                                <TextField fx:id="usernameField" promptText="Masukkan username" styleClass="input-field" />
+                            </children>
+                            <VBox.margin>
+                                <Insets top="10.0" />
+                            </VBox.margin>
+                        </VBox>
+
+                        <VBox spacing="4.0">
+                            <children>
+                                <Label styleClass="panel-title" text="Password" />
+                                <PasswordField fx:id="passwordField" promptText="Masukkan password" styleClass="input-field" onAction="#handleLogin" />
+                            </children>
+                        </VBox>
+
+                        <Label fx:id="errorLabel" styleClass="error-label" textAlignment="CENTER" wrapText="true" />
+
+                        <Button fx:id="loginButton" defaultButton="true" maxWidth="Infinity" onAction="#handleLogin" styleClass="action-button" text="Masuk" />
+
+                        <Label styleClass="subtitle" text="Demo akun - Staff: staf/staf123  •  Owner: owner/owner123" wrapText="true" textAlignment="CENTER">
+                            <VBox.margin>
+                                <Insets top="6.0" />
+                            </VBox.margin>
+                        </Label>
+                    </children>
+                </VBox>
+            </children>
+            <padding>
+                <Insets bottom="40.0" left="40.0" right="40.0" top="40.0" />
+            </padding>
+        </VBox>
+    </children>
+</HBox>

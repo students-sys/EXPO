@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: transparent;"
+    xmlns="http://javafx.com/javafx/17"
+    xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.inventory.controller.ReportController">
+    <content>
+        <VBox spacing="20" style="-fx-background-color: transparent;">
+            <padding>
+                <Insets top="26" left="30" right="30" bottom="30" />
+            </padding>
+            <children>
+                <VBox spacing="2">
+                    <children>
+                        <Label styleClass="dashboard-title" text="Laporan Keuangan Bulanan" />
+                        <Label styleClass="subtitle" text="Khusus Owner: rekapitulasi laba-rugi otomatis dan grafik" />
+                    </children>
+                </VBox>
+
+                <HBox styleClass="dashboard-card" spacing="14" alignment="CENTER_LEFT">
+                    <children>
+                        <Label text="Bulan" styleClass="panel-title" />
+                        <ComboBox fx:id="monthCombo" prefWidth="150" styleClass="combo-field" />
+                        <Label text="Tahun" styleClass="panel-title" />
+                        <ComboBox fx:id="yearCombo" prefWidth="110" styleClass="combo-field" />
+                        <Button text="Tampilkan Laporan" styleClass="action-button" onAction="#handleGenerate" />
+                        <Button text="Unduh Laporan (PDF)" styleClass="secondary-button" onAction="#handleExport" />
+                    </children>
+                </HBox>
+
+                <HBox spacing="16">
+                    <children>
+                        <VBox styleClass="metric-card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                            <children>
+                                <Label styleClass="metric-label" text="Total Pemasukan (Laba Kotor)" />
+                                <Label fx:id="lblRevenue" styleClass="metric-value" text="Rp 0" />
+                            </children>
+                        </VBox>
+                        <VBox styleClass="metric-card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                            <children>
+                                <Label styleClass="metric-label" text="Kerugian Barang Rusak" />
+                                <Label fx:id="lblDefectLoss" styleClass="metric-value-bad" text="Rp 0" />
+                            </children>
+                        </VBox>
+                        <VBox styleClass="metric-card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                            <children>
+                                <Label styleClass="metric-label" text="Kerugian Barang Kadaluarsa" />
+                                <Label fx:id="lblExpiredLoss" styleClass="metric-value-bad" text="Rp 0" />
+                            </children>
+                        </VBox>
+                        <VBox styleClass="metric-card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                            <children>
+                                <Label styleClass="metric-label" text="Laba Bersih" />
+                                <Label fx:id="lblNetProfit" styleClass="metric-value" text="Rp 0" />
+                            </children>
+                        </VBox>
+                    </children>
+                </HBox>
+
+                <VBox styleClass="chart-panel" spacing="10">
+                    <children>
+                        <Label styleClass="panel-title" text="Grafik Pemasukan vs Kerugian vs Laba Bersih" />
+                        <BarChart fx:id="reportChart" legendVisible="false" animated="false" prefHeight="330">
+                            <xAxis>
+                                <CategoryAxis label="Kategori" side="BOTTOM" />
+                            </xAxis>
+                            <yAxis>
+                                <NumberAxis label="Rupiah" side="LEFT" />
+                            </yAxis>
+                        </BarChart>
+                    </children>
+                </VBox>
+
+                <Label fx:id="formMessage" styleClass="error-label" wrapText="true" />
+            </children>
+        </VBox>
+    </content>
+</ScrollPane>
